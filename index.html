@@ -106,11 +106,11 @@
   <main class="wrap">
     <!-- EJERCICIOS -->
     <section id="ejercicios" class="section active" aria-labelledby="h-e">
-      <h2 id="h-e">Rutina A/B (sin material, + 2 mancuernas de 5 kg)</h2>
+      <h2 id="h-e">Rutina A/B (solo peso corporal)</h2>
       <p class="muted">Pulsa en cada tarjeta para leer la técnica completa. Las imágenes son siluetas SVG integradas; podemos sustituirlas por ilustraciones a color más detalladas cuando las tengamos.</p>
       <h3>🅰️ Día A — Empuje + Core</h3>
       <div class="grid" id="grid-a"></div>
-      <h3 style="margin-top:24px">🅱️ Día B — Piernas + Tirón + Core</h3>
+      <h3 style="margin-top:24px">🅱️ Día B — Piernas + Core</h3>
       <div class="grid" id="grid-b"></div>
     </section>
 
@@ -184,62 +184,92 @@
 
   <script>
     /*********************
-     * Datos de ejercicios
+     * Datos de ejercicios (solo peso corporal)
      *********************/
     const EXERCISES = {
       A: [
-        { name:"Flexiones clásicas", badge:"A", svg:svgPushup(), reps:"4×8–12", steps:[
-          "Manos a la altura del pecho, un poco más abiertas que hombros.",
-          "Cuerpo en línea: aprieta abdomen y glúteos.",
-          "Baja controlado hasta cerca del suelo.",
-          "Empuja hasta extender brazos sin bloquear."],
-          errors:["Cadera caída", "Codos muy abiertos", "Rebotes"]
+        { name:"Flexiones clásicas", badge:"A", svg:svgPushup(), reps:"4×8–12 · R 90–120 s", steps:[
+          "Colocación: manos bajo la línea del pecho (esternón), separación ≈ 1–1,5× ancho de hombros; dedos abiertos y ligeros 45°.",
+          "Alineación: oreja–hombro–cadera–rodilla–tobillo en la misma línea; ligera retroversión pélvica (glúteos y abdomen activos).",
+          "Descenso: codos a 20–45° del tronco; baja en ~3 s hasta quedar a 2–3 cm del suelo sin colapsar hombros.",
+          "Ascenso: empuja el suelo ‘en bloque’ en ~1 s; termina con escápulas en ligera protracción (empuje activo).",
+          "Respiración: inhala al bajar, exhala al subir; no contengas el aire."],
+          errors:["Cadera se hunde o sube en pico","Codos abiertos >60° (‘alas’)","Cabeza adelantada/hiperextensión cervical","Rebote en el fondo"],
+          notes:[
+            "Tempo recomendado: 3–0–1 (baja–pausa–sube).",
+            "Regresiones: apoyando rodillas o elevando manos (mesa/pared).",
+            "Progresiones: pies elevados o tempo más lento (4–0–1).",
+            "Criterio de parada: si la zona lumbar pierde la línea o la velocidad cae >20% respecto a la primera repetición."]
         },
-        { name:"Flexiones inclinadas (silla/mesa)", badge:"A", svg:svgIncline(), reps:"3×12–15", steps:[
-          "Apoya manos en borde estable.","Mantén cuerpo recto.","Baja el pecho hacia el apoyo.","Empuja arriba controlado."],
-          errors:["Hombros encogidos","Cadera flexionada"]
+        { name:"Flexiones inclinadas (silla/mesa)", badge:"A", svg:svgIncline(), reps:"3×12–15 · R 60–90 s", steps:[
+          "Apoya manos en un borde estable a la altura del ombligo/esternón; cuanto más bajo el apoyo, mayor dificultad.",
+          "Cuerpo rígido de cabeza a tobillos; pies juntos o a ancho de cadera.",
+          "Desciende el pecho hacia el borde manteniendo codos a 20–45°; toca suave y sube controlado.",
+          "Mantén hombros ‘abajo y atrás’ sin encoger el cuello; empuja fuerte el apoyo al subir."],
+          errors:["Cadera flexionada o hueca lumbar","Hombros se encogen hacia las orejas","Apoyo inestable o resbaladizo"],
+          notes:[
+            "Ajusta la altura del apoyo: 100 → 70 → 50 cm a medida que progresas.",
+            "Si duele la muñeca, usa puños neutros o barras paralelas estables."]
         },
-        { name:"Press de hombros con mancuernas", badge:"A", svg:svgShoulderPress(), reps:"4×12", steps:[
-          "De pie o sentado, pesas a la altura del hombro.","Palmas al frente.","Extiende brazos arriba.","Baja lento sin arquear espalda."],
-          errors:["Arqueo lumbar","Bloquear codos con fuerza"]
+        { name:"Fondos de tríceps en silla", badge:"A", svg:svgDips(), reps:"3×8–12 · R 60–90 s", steps:[
+          "Manos junto a las caderas en el borde de la silla, dedos hacia delante; hombros ‘abajo y atrás’.",
+          "Pies adelantados: rodillas flexionadas (más fácil) o estiradas (más difícil).",
+          "Flexiona codos hacia atrás manteniendo el tronco cerca del borde hasta ~90°; baja en 2–3 s.",
+          "Extiende codos sin impulsarte con las piernas; evita bloquear en exceso al final."],
+          errors:["Hombros adelantados/‘colapsados’","Codos se abren hacia fuera","Bajar por debajo de 90° provocando pinzamiento anterior"],
+          notes:[
+            "Rango seguro: 60–90° de flexión de codo; no forces más si sientes pinchazo en hombro.",
+            "Progresiones: piernas estiradas o talones elevados; regresión: rodillas flexionadas y acercar pies."]
         },
-        { name:"Fondos de tríceps en silla", badge:"A", svg:svgDips(), reps:"3×10–12", steps:[
-          "Manos en el borde, pies delante.","Flexiona codos hacia atrás.","Desciende hasta ~90°.","Extiende sin empujar con piernas."],
-          errors:["Hombros hacia delante","Codos abiertos"]
+        { name:"Plancha (antebrazos)", badge:"A", svg:svgPlank(), reps:"4×20–40 s · R 45–60 s", steps:[
+          "Codos bajo hombros; antebrazos paralelos y manos relajadas.",
+          "Activa abdomen (lleva costillas hacia la pelvis) y glúteos al 5–6/10; pelvis neutra o ligera retroversión.",
+          "Empuja el suelo con los antebrazos (‘abombar’ la parte alta de la espalda) manteniendo cuello neutro.",
+          "Mantén respiración nasal suave sin perder la tensión central."],
+          errors:["Cadera muy alta o baja","Dolor lumbar/arqueo","Contener la respiración"],
+          notes:[
+            "Escala: rodillas apoyadas (más fácil) → plancha alta en manos → plancha con toques de hombro (más difícil).",
+            "Objetivo: acumular 60–90 s de tiempo de calidad por sesión (por ejemplo 3×30 s)."]
         },
-        { name:"Plancha (forearm)", badge:"A", svg:svgPlank(), reps:"4×20–40s", steps:[
-          "Antebrazos y puntas de pies.","Cuerpo recto, mirada al suelo.","Respira manteniendo tensión.","Para si duele la zona lumbar."],
-          errors:["Cadera alta o baja","Contener la respiración"]
-        },
-        { name:"Hollow Hold", badge:"A", svg:svgHollow(), reps:"3×10–20s", steps:[
-          "Boca arriba, despega hombros y piernas.","Espalda baja pegada al suelo.","Brazos atrás, piernas ~30°.","Mantén tensión continua."],
-          errors:["Arqueo lumbar","Bajar brazos demasiado"]
+        { name:"Hollow Hold", badge:"A", svg:svgHollow(), reps:"3×10–20 s · R 45–60 s", steps:[
+          "Túmbate boca arriba; aplasta la zona lumbar contra el suelo antes de despegar.",
+          "Eleva hombros/omóplatos y estira piernas a ~30°; brazos junto a orejas sin perder la lumbar pegada.",
+          "Mantén tensión continua y respiraciones cortas controladas."],
+          errors:["Arqueo lumbar/‘hueco’ bajo la espalda","Brazos muy bajos o separarse del tronco","Tensión en cuello por mirar al techo"],
+          notes:[
+            "Progresiones: tuck (rodillas al pecho) → una pierna extendida → ambas piernas + brazos atrás (completo).",
+            "Regla de oro: si la lumbar se despega, vuelve a una variante más fácil."]
         },
       ],
       B: [
-        { name:"Sentadilla tradicional", badge:"B", svg:svgSquat(), reps:"4×15", steps:[
-          "Pies al ancho de hombros.","Baja como a una silla, pecho erguido.","Rodillas alineadas con pies.","Sube apretando glúteos."],
-          errors:["Colapsar rodillas","Talones se levantan"]
+        { name:"Sentadilla tradicional", badge:"B", svg:svgSquat(), reps:"4×12–20 · R 90–120 s", steps:[
+          "Pies a ancho de hombros con punteras 5–20°; reparte el peso en ‘medio pie’.",
+          "Inicia llevando cadera atrás/abajo; rodillas siguen la dirección de los pies sin colapsar hacia dentro.",
+          "Desciende en ~3 s hasta paralelo o más (si movilidad lo permite) manteniendo columna neutra.",
+          "Sube en ~1 s empujando el suelo y contrayendo glúteos al final, sin hiperextender la espalda."],
+          errors:["Talones se levantan","Rodillas colapsan en valgo","Excesiva inclinación del tronco/‘doblarse’"],
+          notes:[
+            "Regresiones: sentadilla a caja/silla (tocar y subir) o agarre de apoyo ligero en un marco/puerta.",
+            "Progresiones: pausa 1–2 s en el fondo, sentadilla tempo 4–0–1, pistols asistidas.",
+            "Si los talones se despegan, trabaja movilidad de tobillo o eleva ligeramente el talón con una cuña estable."]
         },
-        { name:"Desplantes (zancadas)", badge:"B", svg:svgLunge(), reps:"3×12–15/cada", steps:[
-          "Paso largo al frente.","Rodilla trasera casi toca suelo.","Tronco erguido.","Vuelve empujando con la delantera."],
-          errors:["Paso corto","Rodilla delantera se va hacia adentro"]
+        { name:"Desplantes (zancadas)", badge:"B", svg:svgLunge(), reps:"3×10–14/cada · R 60–90 s", steps:[
+          "Da un paso largo al frente manteniendo el tronco erguido y pelvis neutra.",
+          "Desciende hasta que ambas rodillas queden cerca de 90°; la trasera puede ‘besar’ el suelo suavemente.",
+          "Empuja el suelo con la pierna delantera para volver; mantén la tibia delantera relativamente vertical."],
+          errors:["Paso demasiado corto (talón se adelanta)","Rodilla delantera se mete hacia dentro","Balanceo excesivo del tronco"],
+          notes:[
+            "Variantes: zancada atrás (más amigable para la rodilla), caminando o estática.",
+            "Progresión: manos en la cintura → brazos sobre la cabeza (mayor demanda de estabilidad)."]
         },
-        { name:"Peso muerto rumano (mancuernas)", badge:"B", svg:svgRDL(), reps:"4×12", steps:[
-          "Mancuernas frente a muslos.","Cadera atrás, espalda recta.","Desciende hasta media espinilla.","Sube activando isquios y glúteos."],
-          errors:["Redondear espalda","Bajar demasiado"]
-        },
-        { name:"Remo inclinado (mancuernas)", badge:"B", svg:svgRow(), reps:"4×12", steps:[
-          "Tronco a ~45°.","Tira codos hacia atrás.","Aprieta escápulas.","Baja controlado."],
-          errors:["Balanceo","Encoger hombros"]
-        },
-        { name:"Curl de bíceps (mancuernas)", badge:"B", svg:svgCurl(), reps:"3×12", steps:[
-          "Codos pegados al torso.","Sube sin impulso.","Baja en 2–3 s.","Mantén muñecas neutras."],
-          errors:["Balancear cuerpo","Codos se adelantan"]
-        },
-        { name:"Plancha lateral", badge:"B", svg:svgSidePlank(), reps:"3×15–30s/cada", steps:[
-          "Antebrazo y pies en línea.","Cadera elevada.","Oblicuos activos.","Cambia de lado."],
-          errors:["Cadera cae","Hombro adelantado"]
+        { name:"Plancha lateral", badge:"B", svg:svgSidePlank(), reps:"3×15–45 s/cada · R 45–60 s", steps:[
+          "Codo justo bajo el hombro; pies apilados o uno delante del otro.",
+          "Alinea oreja–hombro–cadera–rodilla–tobillo formando una tabla; glúteo medio activo.",
+          "Mantén la cadera elevada sin dejar que caiga; respira de forma controlada."],
+          errors:["Cadera cae/rotación del tronco","Hombro adelantado respecto al codo","Dolor cervical por mirar hacia arriba"],
+          notes:[
+            "Regresiones: apoyo de rodillas; progresiones: ‘estrella’ (pierna superior elevada) o elevación/abducción de la pierna superior.",
+            "Objetivo: estabilidad lateral del core y control de pelvis/rodilla."]
         },
       ]
     };
@@ -258,6 +288,7 @@
             <summary>Errores comunes</summary>
             <ul>${x.errors.map(e=>`<li>${e}</li>`).join('')}</ul>
           </details>
+          ${x.notes ? `<details><summary>Notas y progresiones</summary><ul>${x.notes.map(n=>`<li>${n}</li>`).join('')}</ul></details>` : ''}
         </article>`;
     }
 
